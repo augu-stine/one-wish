@@ -15,7 +15,12 @@
       color: #f0eaff;
       text-align: center;
     }
-    h1 {
+    .screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1, h2 {
       font-weight: 400;
       font-size: 28px;
       max-width: 320px;
@@ -33,12 +38,62 @@
     button:hover {
       background: #9370ff;
     }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 340px;
+      justify-content: center;
+    }
+    .cat-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+    .cat-btn:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    .cat-btn.selected {
+      background: #7f5af0;
+      border-color: #7f5af0;
+    }
   </style>
 </head>
 <body>
-  <div>
+
+  <div id="welcome-screen" class="screen">
     <h1>What's one thing you wish for?</h1>
-    <button>Make a Wish</button>
+    <button onclick="showScreen('category-screen')">Make a Wish</button>
   </div>
+
+  <div id="category-screen" class="screen" style="display:none">
+    <h2>Choose a category</h2>
+    <div class="categories">
+      <button class="cat-btn" data-category="Love">❤️ Love</button>
+      <button class="cat-btn" data-category="Career">💼 Career</button>
+      <button class="cat-btn" data-category="Money">💰 Money</button>
+      <button class="cat-btn" data-category="Education">🎓 Education</button>
+      <button class="cat-btn" data-category="Family">🏠 Family</button>
+      <button class="cat-btn" data-category="Personal Growth">🌱 Personal Growth</button>
+      <button class="cat-btn" data-category="Other">✨ Other</button>
+    </div>
+  </div>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        console.log('Selected category:', btn.dataset.category);
+      });
+    });
+  </script>
+
 </body>
 </html>
