@@ -189,6 +189,71 @@
 
       transform: rotate(-12deg);
     }
+    /* =========================
+   SCREEN 6 - RESULT
+   ========================= */
+
+.result-card {
+  width: 320px;
+  padding: 30px 24px;
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 0 40px rgba(127, 90, 240, 0.12);
+
+  animation: resultAppear 0.8s ease-out;
+}
+
+.result-symbol {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+.result-category {
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.55;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.result-message {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.result-message strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.result-note {
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.5;
+}
+
+@keyframes resultAppear {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
 
     @keyframes crystalGlow {
 
@@ -522,6 +587,34 @@
 
   </div>
 
+  <!-- SCREEN 6: RESULT -->
+
+<div id="result-screen" class="screen" style="display:none">
+
+  <div class="result-card">
+
+    <div class="result-symbol">
+      ✦
+    </div>
+
+    <div id="result-category" class="result-category">
+    </div>
+
+    <div id="result-message" class="result-message">
+    </div>
+
+    <div class="result-note">
+      Your wish is yours. What you do next is up to you.
+    </div>
+
+  </div>
+
+  <button onclick="startAgain()" style="margin-top: 28px;">
+    Make Another Wish
+  </button>
+
+</div>
+
 
   <!-- JAVASCRIPT -->
 
@@ -625,9 +718,77 @@
   // temporarily show the next-step message
   setTimeout(() => {
 
-    alert('The crystal has been cracked! Screen 6 comes next.');
+  showResult();
 
-  }, 1800);
+}, 1800);
+
+}
+
+function showResult() {
+
+  const messages = {
+
+    "Love": `
+      <strong>Keep the wish close.</strong>
+      Some things can't be forced, but honesty, courage and openness are always within your control.
+    `,
+
+    "Career": `
+      <strong>Keep the wish. Build the path.</strong>
+      A wish gives you a direction. What you do next gives it momentum.
+    `,
+
+    "Money": `
+      <strong>Make the wish. Then make the plan.</strong>
+      Small decisions repeated over time can change where you end up.
+    `,
+
+    "Education": `
+      <strong>Keep learning. Keep moving.</strong>
+      Every skill you build takes you closer to the person you want to become.
+    `,
+
+    "Family": `
+      <strong>Hold the people who matter close.</strong>
+      Some of the most meaningful wishes begin with what we do for others.
+    `,
+
+    "Personal Growth": `
+      <strong>Keep the wish. Focus on what you can control.</strong>
+      Change rarely happens all at once.
+    `,
+
+    "Other": `
+      <strong>Keep the wish with you.</strong>
+      Sometimes a wish is simply the beginning of deciding what you want to pursue.
+    `
+
+  };
+
+
+  document.getElementById('result-category').textContent =
+    selectedCategory;
+
+
+  document.getElementById('result-message').innerHTML =
+    messages[selectedCategory];
+
+
+  showScreen('result-screen');
+
+}
+
+function startAgain() {
+
+  selectedCategory = null;
+
+  document.getElementById('wish-input').value = '';
+
+  document.querySelectorAll('.cat-btn').forEach(button => {
+    button.classList.remove('selected');
+  });
+
+  showScreen('welcome-screen');
 
 }
 
