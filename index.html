@@ -41,10 +41,12 @@
       border-radius: 999px;
       font-size: 16px;
       cursor: pointer;
+      transition: 0.2s ease;
     }
 
     button:hover {
       background: #9370ff;
+      transform: scale(1.04);
     }
 
     .categories {
@@ -84,6 +86,7 @@
       padding: 14px;
       margin-bottom: 24px;
       resize: none;
+      box-sizing: border-box;
     }
 
     .review-card {
@@ -112,6 +115,107 @@
       line-height: 1.5;
       word-wrap: break-word;
     }
+
+    /* =========================
+       SCREEN 5 - WISH ACTION
+       ========================= */
+
+    .wish-subtitle {
+      font-size: 16px;
+      opacity: 0.7;
+      margin-top: -15px;
+      margin-bottom: 35px;
+    }
+
+    .crystal {
+      width: 130px;
+      height: 170px;
+      position: relative;
+      margin-bottom: 40px;
+
+      background: linear-gradient(
+        145deg,
+        #d9c8ff,
+        #8f5cff 45%,
+        #4d2b91
+      );
+
+      clip-path: polygon(
+        50% 0%,
+        88% 22%,
+        100% 72%,
+        65% 100%,
+        35% 100%,
+        0% 72%,
+        12% 22%
+      );
+
+      box-shadow:
+        0 0 20px rgba(143, 92, 255, 0.7),
+        0 0 60px rgba(143, 92, 255, 0.35);
+
+      animation: crystalGlow 2.5s ease-in-out infinite;
+    }
+
+    .crystal::before {
+      content: "";
+      position: absolute;
+      width: 35px;
+      height: 130px;
+      left: 25px;
+      top: 15px;
+
+      background: rgba(255, 255, 255, 0.25);
+
+      transform: rotate(15deg);
+
+      clip-path: polygon(
+        50% 0%,
+        100% 25%,
+        75% 100%,
+        0% 70%
+      );
+    }
+
+    .crystal::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 90px;
+      right: 25px;
+      top: 35px;
+
+      background: rgba(255, 255, 255, 0.12);
+
+      transform: rotate(-12deg);
+    }
+
+    @keyframes crystalGlow {
+
+      0% {
+        transform: translateY(0px) scale(1);
+        filter: brightness(1);
+      }
+
+      50% {
+        transform: translateY(-8px) scale(1.03);
+        filter: brightness(1.2);
+      }
+
+      100% {
+        transform: translateY(0px) scale(1);
+        filter: brightness(1);
+      }
+
+    }
+
+    .crack-button {
+      padding: 16px 34px;
+      font-size: 16px;
+      box-shadow:
+        0 0 20px rgba(127, 90, 240, 0.35);
+    }
+
   </style>
 </head>
 
@@ -120,11 +224,15 @@
   <!-- SCREEN 1: WELCOME -->
 
   <div id="welcome-screen" class="screen">
-    <h1>What's one thing you wish for?</h1>
+
+    <h1>
+      What's one thing you wish for?
+    </h1>
 
     <button onclick="showScreen('category-screen')">
       Make a Wish
     </button>
+
   </div>
 
 
@@ -132,7 +240,9 @@
 
   <div id="category-screen" class="screen" style="display:none">
 
-    <h2>Choose a category</h2>
+    <h2>
+      Choose a category
+    </h2>
 
     <div class="categories">
 
@@ -177,7 +287,9 @@
 
   <div id="wish-screen" class="screen" style="display:none">
 
-    <h2>Write your wish</h2>
+    <h2>
+      Write your wish
+    </h2>
 
     <textarea
       id="wish-input"
@@ -195,7 +307,9 @@
 
   <div id="review-screen" class="screen" style="display:none">
 
-    <h2>Review your wish</h2>
+    <h2>
+      Review your wish
+    </h2>
 
     <div class="review-card">
 
@@ -205,7 +319,6 @@
 
       <div id="review-category" class="review-category">
       </div>
-
 
       <div class="review-label">
         YOUR WISH
@@ -218,6 +331,31 @@
 
     <button onclick="goToWishAction()">
       Continue
+    </button>
+
+  </div>
+
+
+  <!-- SCREEN 5: WISH ACTION -->
+
+  <div id="wish-action-screen" class="screen" style="display:none">
+
+    <h2>
+      Your wish is waiting...
+    </h2>
+
+    <p class="wish-subtitle">
+      Give it a moment.
+    </p>
+
+    <div class="crystal">
+    </div>
+
+    <button
+      class="crack-button"
+      onclick="crackWish()"
+    >
+      Crack Your Wish
     </button>
 
   </div>
@@ -237,6 +375,7 @@
       });
 
       document.getElementById(id).style.display = 'flex';
+
     }
 
 
@@ -300,7 +439,14 @@
 
     function goToWishAction() {
 
-      alert('Screen 5 — Wish Action comes next!');
+      showScreen('wish-action-screen');
+
+    }
+
+
+    function crackWish() {
+
+      alert('The crystal animation comes next!');
 
     }
 
