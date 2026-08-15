@@ -1120,7 +1120,7 @@
       One moment. One wish. Make it yours.
     </p>
 
-    <button onclick="showScreen('wish-screen')">
+    <button onclick="showScreen('category-screen')">
       Make a Wish
     </button>
 
@@ -1140,12 +1140,19 @@
   >
 
     <div class="eyebrow">
-      YOUR WISH
+      <span id="wish-category">YOUR WISH</span>
     </div>
 
-    <h2>
+    <h2 id="wish-heading">
       What do you wish for?
     </h2>
+
+    <p
+      id="wish-description"
+      class="subtitle"
+    >
+      Write about the wish that matters to you.
+    </p>
 
     <textarea
       id="wish-input"
@@ -1154,7 +1161,7 @@
       placeholder="Write your wish here..."
     ></textarea>
 
-    <button onclick="goToCategory()">
+    <button onclick="goToUnlock()">
       Continue
     </button>
 
@@ -1178,7 +1185,7 @@
     </div>
 
     <h2>
-      What matters to your wish?
+      What's your wish about?
     </h2>
 
     <div class="categories">
@@ -1567,6 +1574,102 @@
 
 
     /* ========================================
+       CATEGORY-SPECIFIC WISH CONTENT
+       ======================================== */
+
+
+    const categoryWishContent = {
+
+      Love: {
+        eyebrow: "LOVE",
+        heading: "What do you wish for in love?",
+        description:
+          "Write about the love you wish to find, keep, or rekindle.",
+        placeholder: "Write your wish about love..."
+      },
+
+      Career: {
+        eyebrow: "CAREER",
+        heading: "What do you wish for in your career?",
+        description:
+          "Write about the work, opportunity, or professional future you hope for.",
+        placeholder: "Write your career wish..."
+      },
+
+      Money: {
+        eyebrow: "MONEY",
+        heading: "What do you wish for financially?",
+        description:
+          "Write about the financial goal or change you wish to see in your life.",
+        placeholder: "Write your financial wish..."
+      },
+
+      Education: {
+        eyebrow: "EDUCATION",
+        heading: "What do you wish for in your education?",
+        description:
+          "Write about the learning goal, achievement, or opportunity you hope for.",
+        placeholder: "Write your education wish..."
+      },
+
+      Family: {
+        eyebrow: "FAMILY",
+        heading: "What do you wish for your family?",
+        description:
+          "Write about the family moment, relationship, or future you hope for.",
+        placeholder: "Write your family wish..."
+      },
+
+      "Personal Growth": {
+        eyebrow: "PERSONAL GROWTH",
+        heading: "What do you wish for yourself?",
+        description:
+          "Write about the person you want to become or the change you want to make.",
+        placeholder: "Write your personal growth wish..."
+      },
+
+      Other: {
+        eyebrow: "YOUR WISH",
+        heading: "What do you wish for?",
+        description:
+          "Write about the wish that matters to you.",
+        placeholder: "Write your wish here..."
+      }
+
+    };
+
+
+    function updateWishScreen(category) {
+
+
+      const content =
+        categoryWishContent[category] ||
+        categoryWishContent.Other;
+
+
+      document
+        .getElementById("wish-category")
+        .textContent = content.eyebrow;
+
+
+      document
+        .getElementById("wish-heading")
+        .textContent = content.heading;
+
+
+      document
+        .getElementById("wish-description")
+        .textContent = content.description;
+
+
+      document
+        .getElementById("wish-input")
+        .placeholder = content.placeholder;
+
+    }
+
+
+    /* ========================================
        SCREEN NAVIGATION
        ======================================== */
 
@@ -1611,7 +1714,7 @@
        ======================================== */
 
 
-    function goToCategory() {
+    function goToUnlock() {
 
 
       wishText =
@@ -1633,7 +1736,7 @@
 
 
       showScreen(
-        "category-screen"
+        "unlock-screen"
       );
 
     }
@@ -1668,6 +1771,11 @@
               button.dataset.category;
 
 
+            updateWishScreen(
+              selectedCategory
+            );
+
+
             button.classList.add(
               "selected"
             );
@@ -1681,7 +1789,7 @@
             setTimeout(() => {
 
               showScreen(
-                "unlock-screen"
+                "wish-screen"
               );
 
 
@@ -2040,6 +2148,24 @@
           );
 
         });
+
+
+      document
+        .getElementById("wish-egg")
+        .classList.remove("cracking");
+
+
+      document
+        .getElementById("egg-container")
+        .classList.remove("revealing");
+
+
+      const revealButton =
+        document.getElementById("reveal-button");
+
+
+      revealButton.disabled = false;
+      revealButton.textContent = "Reveal Your Wish";
 
 
       showScreen(
